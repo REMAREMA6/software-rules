@@ -11,6 +11,8 @@ A technology-independent, evidence-backed specification for capturing software r
 - [Contribution workflow](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 - [Design decisions](research/DESIGN-DECISIONS.md)
+- [Software Rules capture and replication agent skill](skills/software-rules/SKILL.md)
+- [Consolidated Software Rules RepoMix bundle](SOFTWARE-RULES-REPOMIX.md)
 - [Maturity and versioning policy](specification/VERSIONING.md)
 - [Maintenance and release policy](MAINTENANCE.md)
 - [Phase 7 specification review and release audit](PHASE7-RELEASE-AUDIT.md)
@@ -96,6 +98,10 @@ This repository is the home of the format specification, schemas, examples, and 
 ## Facet specifications
 
 The current draft defines 15 observation facets. See the [facet catalogue](facets/README.md) for the full list and [boundary matrix](facets/FACET-BOUNDARIES.md) for overlap rules. Each facet has its own conceptual payload inventory and a corresponding draft JSON Schema payload under `schemas/v1/facets/`. The schemas formalize structure but are not a stable release or empirical captures.
+
+## Agent workflow work
+
+The repository provides an agent-ready draft of the Software Rules capture-and-replication skill as the operational workflow over the specification. Software Rules is the sole active system; no separate legacy capture system is a dependency. It does not replace the normative documents or claim that all possible property classes have been captured. See [D-015](research/DESIGN-DECISIONS.md) for the naming and scope decision.
 
 ## Remaining specification work
 

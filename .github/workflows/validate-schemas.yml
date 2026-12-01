@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "schemas/**"
+      - "skills/software-rules/**"
+      - "SOFTWARE-RULES-REPOMIX.md"
       - "conformance/validation/**"
       - "conformance/integrity/**"
       - "comparison/**"
@@ -31,6 +33,8 @@ jobs:
           node-version: 20
       - name: Install validator dependencies
         run: npm install --prefix conformance/validation
+      - name: Validate Software Rules skill and RepoMix
+        run: node conformance/validation/validate-skill.mjs
       - name: Validate schema fixtures
         run: npm run validate --prefix conformance/validation
       - name: Test comparison completeness semantics

@@ -351,3 +351,42 @@ The specification and conformance process are sufficiently developed to provide 
 
 ### Consequences
 Consumers must pin both specification and schema versions and accept that 0.x compatibility is not guaranteed. The current capture schema records schema version 0.2.0 but does not yet include a separate specificationVersion field; that is an explicit pre-1.0 task. A versioned repository snapshot is published under releases/0.3.0-draft/; a Git tag or GitHub Release object is a separate maintainer publication action. See MAINTENANCE.md, specification/VERSIONING.md, and PHASE7-RELEASE-AUDIT.md.
+
+
+## D-015 — Use Software Rules as the overall capture and replication system
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+
+### Context
+A former Runtime Parity effort preceded the current project direction. The user has explicitly discontinued that approach; it is historical context only and is not part of the active system. The project's objective is: a technology-independent representation sufficient to reproduce a declared scope of software, including relevant interface, behaviour, business rules, data, persistence, APIs, messaging, identity, authorization, security, background work, integrations, configuration, errors, performance and operational characteristics.
+
+The project repository already defines Software Rules as the overall specification, with a common evidence model, 15 observation facets, machine-readable schemas, comparison rules, replication-completeness requirements and conformance examples. The immediate need is to make the agent workflow that discovers and captures software rules as comprehensive and adaptable as that specification.
+
+### Options considered
+- Keep Runtime Parity as the top-level name and expand its meaning to all software characteristics.
+- Use Software Rules as the sole system and derive all active methods, requirements and artifacts from its own specification.
+- Continue a separate Runtime Parity system or preserve it as an active capability.
+
+### Decision
+Use **Software Rules** as the name and boundary of the overall capture, specification, replication and verification system. Do not use **Runtime Parity** as a project system, active workstream, dependency or prerequisite. The term may appear only as historical context when explaining the project's evolution. Software Rules defines and owns the capture, specification, replication and verification workflow. Capture methods must be selected according to the target system and evidence needs; no single browser-only model, fixed CSS property list, fixed timing, positional-only matching or first-split termination is universal.
+
+The Software Rules agent workflow must adapt its capture profile to the target software, platform, facets, scope and evidence questions. It must combine appropriate runtime observation, platform inspection, instrumentation and separately labelled source-derived evidence. It must maintain explicit replication inventories and report completeness separately from agreement.
+
+### Rationale
+The name Software Rules directly expresses the actual goal: capture the rules and characteristics that define how the declared software scope works, then use them to reproduce that scope across different technologies. It avoids treating one capture technique as the whole problem and aligns the agent workflow with the existing repository specification.
+
+### Consequences
+- The existing Software Rules specification, 15-facet catalogue, schemas and comparison model remain the governing baseline; this decision does not silently change their versions.
+- A new Software Rules capture-and-replication agent skill and consolidated RepoMix bundle are introduced.
+- No Runtime Parity skill reproduction, source audit, re-upload or dependency is required. Software Rules is developed directly from its own specification, facets, schemas, evidence model, comparison model and conformance requirements.
+- Future changes to facets, schemas, capture states or comparison semantics require evidence, tests and versioned decisions.
+- The repository plan and tracker now include a dedicated agent-skill/RepoMix workstream.
+
+
+### D-015 clarification — Software Rules-only workstream
+
+- **Date:** 2026-12-01
+- **Status:** Accepted clarification
+
+The user confirmed that the project is no longer using Runtime Parity. Runtime Parity is not to be reproduced, audited, re-uploaded, maintained, or treated as a prerequisite. The Software Rules system and its own repository specification are the sole basis for ongoing work. References to Runtime Parity may remain only as historical context explaining the naming decision.

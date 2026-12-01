@@ -7624,7 +7624,10 @@ requireCondition(Boolean(manifestMatch), "RepoMix source manifest is missing");
 const manifestPaths = manifestMatch
   ? [...manifestMatch[1].matchAll(/<file>([^<]+)<\/file>/g)].map((match) => match[1])
   : [];
-const embeddedFilesSection = bundle.match(/<files>\\s*([\\s\\S]*?)\\s*<\\/files>/);\nconst bundlePaths = embeddedFilesSection\n  ? [...embeddedFilesSection[1].matchAll(/<file path="([^"]+)">/g)].map((match) => match[1])\n  : [];
+const embeddedFilesSection = bundle.match(/<files>\s*([\s\S]*?)\s*<\/files>/);
+const bundlePaths = embeddedFilesSection
+  ? [...embeddedFilesSection[1].matchAll(/<file path="([^"]+)">/g)].map((match) => match[1])
+  : [];
 requireCondition(manifestPaths.length > 0, "RepoMix source manifest is empty");
 requireCondition(
   manifestPaths.length === bundlePaths.length,

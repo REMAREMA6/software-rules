@@ -369,9 +369,9 @@ The project repository already defines Software Rules as the overall specificati
 - Replace all existing Runtime Parity mechanisms and artifacts without preserving useful work.
 
 ### Decision
-Use **Software Rules** as the name and boundary of the overall capture, specification, replication and verification system. Treat **Runtime Parity** as a legacy/narrow capability name for comparing selected observable runtime output, not as the umbrella system. Preserve useful runtime capture and comparison mechanisms where applicable, but do not make browser-only capture, a fixed CSS property list, fixed timing, positional-only matching or first-split termination universal requirements.
+Use **Software Rules** as the name and boundary of the overall capture, specification, replication and verification system. Do not use **Runtime Parity** as a project system, active workstream, dependency or prerequisite. The term may appear only as historical context when explaining the project's evolution. Software Rules defines and owns the capture, specification, replication and verification workflow. Capture methods must be selected according to the target system and evidence needs; no single browser-only model, fixed CSS property list, fixed timing, positional-only matching or first-split termination is universal.
 
-The agent workflow must adapt its capture profile to the target software, platform, facets, scope and evidence questions. It must combine appropriate runtime observation, platform inspection, instrumentation and separately labelled source-derived evidence. It must maintain explicit replication inventories and report completeness separately from agreement.
+The Software Rules agent workflow must adapt its capture profile to the target software, platform, facets, scope and evidence questions. It must combine appropriate runtime observation, platform inspection, instrumentation and separately labelled source-derived evidence. It must maintain explicit replication inventories and report completeness separately from agreement.
 
 ### Rationale
 The name Software Rules directly expresses the actual goal: capture the rules and characteristics that define how the declared software scope works, then use them to reproduce that scope across different technologies. It avoids treating one capture technique as the whole problem and aligns the agent workflow with the existing repository specification.
@@ -379,6 +379,14 @@ The name Software Rules directly expresses the actual goal: capture the rules an
 ### Consequences
 - The existing Software Rules specification, 15-facet catalogue, schemas and comparison model remain the governing baseline; this decision does not silently change their versions.
 - A new Software Rules capture-and-replication agent skill and consolidated RepoMix bundle are introduced.
-- The former Runtime Parity workflow is audited for useful mechanisms and limitations. The original uploaded Runtime Parity RepoMix was not accessible in the current workspace during this initial reconstruction; a line-by-line source audit remains pending until that exact source is available.
+- No Runtime Parity skill reproduction, source audit, re-upload or dependency is required. Software Rules is developed directly from its own specification, facets, schemas, evidence model, comparison model and conformance requirements.
 - Future changes to facets, schemas, capture states or comparison semantics require evidence, tests and versioned decisions.
 - The repository plan and tracker now include a dedicated agent-skill/RepoMix workstream.
+
+
+### D-015 clarification — Software Rules-only workstream
+
+- **Date:** 2026-12-01
+- **Status:** Accepted clarification
+
+The user confirmed that the project is no longer using Runtime Parity. Runtime Parity is not to be reproduced, audited, re-uploaded, maintained, or treated as a prerequisite. The Software Rules system and its own repository specification are the sole basis for ongoing work. References to Runtime Parity may remain only as historical context explaining the naming decision.

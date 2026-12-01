@@ -1,0 +1,3171 @@
+<file path="comparison/MATCHING-RULES.md">
+# Matching Rules
+
+**Maturity:** Draft — Software Rules specification 0.3.0
+
+## 1. Matching is an evidence-backed alignment, not a similarity guess
+
+A record pair is aligned only when there is a defensible basis for saying the records concern the same intended scenario, subject, and observable dimension. Similar names, array positions, visual proximity, or creation order alone are insufficient.
+
+## 2. Alignment sequence
+
+1. Align scenario definitions by explicit scenario mapping or equivalent trigger, inputs, preconditions, actor, and expected observable questions.
+2. Align executions only when scenario intent and materially relevant conditions agree.
+3. Align subjects/components within the relevant facet and boundary.
+4. Align observations by facet, subject, dimension, state/condition, and temporal relationship.
+5. Align rules only when their propositions and applicability conditions are equivalent enough to compare.
+
+Do not align records across different facets unless a documented cross-facet mapping defines the comparison question.
+
+## 3. Preferred identity evidence
+
+Use the strongest available basis in this order, while checking that it is actually stable across the two implementations:
+
+1. Shared domain identifier in the same namespace and lifecycle.
+2. Explicit reference-to-implementation mapping supplied and reviewed by a human.
+3. Scenario + subject + facet + condition + dimension mapping with evidence.
+4. Facet-specific semantic mapping with documented evaluator and rationale.
+
+Capture-local IDs are links within one capture, not portable identity. Names, selectors, paths, and labels may change across implementations and require contextual evidence.
+
+## 4. Cardinality and ambiguity
+
+- One-to-one alignment is preferred but not mandatory.
+- One-to-many or many-to-one alignment is allowed only where the facet semantics justify aggregation or decomposition; record all member IDs and the aggregation method.
+- If more than one plausible candidate remains, classify alignment as ambiguous; do not choose the most similar candidate silently.
+- If no counterpart exists in the declared scope, retain a reference-only or implementation-only alignment. Whether this becomes missing/additional depends on scope and coverage, not simply absence from a file.
+- Unmatched records MUST remain visible in the report.
+
+## 5. Conditions and execution context
+
+Scenario names need not be identical, but the intent and relevant inputs must align. Differences in user role, authorization, locale, timezone, feature flags, configuration, initial state, dependency state, platform, viewport, device scale, or workload can invalidate direct comparison if they affect the dimension.
+
+A condition mismatch should produce not-comparable or an explicit separate stratum, not a mismatch attributed to implementation behaviour.
+
+## 6. Runtime/source/contract boundaries
+
+Primary runtime alignment pairs runtime observations with runtime observations. Source-derived rules may be aligned with other source-derived rules as a separate analysis. Declared contracts may be compared with declared contracts. Comparing a runtime observation against a contract is a conformance question and MUST be labelled separately; it is not runtime parity.
+
+</file>
+
+<file path="comparison/DIFFERENCE-CLASSIFICATION.md">
+# Difference Classification
+
+**Maturity:** Draft — Software Rules specification 0.3.0
+
+Each result classifies one aligned facet dimension. Classifications are mutually exclusive per result.
+
+| Classification | Meaning | Required handling |
+|---|---|---|
+| `match` | Comparable values agree under the declared basis. | Record basis and both source observations. |
+| `mismatch` | Comparable values differ under the declared basis. | Record both values, basis, and evidence. |
+| `missing` | A required in-scope observation/value is absent on one or both sides despite adequate capture opportunity. | State `missingSide`; do not use when capture completeness is unknown. |
+| `additional` | One side has an in-scope observable behaviour/dimension with no counterpart on the other. | Identify which side and why it is within scope. |
+| `unknown` | Evidence or state is insufficient to determine the value or result. | Preserve the specific unknown/not-observed/unavailable reason. |
+| `conflicting` | Credible observations for the same aligned condition contradict one another and cannot be reconciled. | Retain all observations and describe conflict; do not select one silently. |
+| `not-comparable` | A valid comparison cannot be made because scope, conditions, facet, units, or semantics are incompatible. | State the incompatibility; no pass/fail implication. |
+
+## Decision order
+
+1. Confirm alignment and condition compatibility. If not, use not-comparable or ambiguous alignment.
+2. Determine whether evidence exists and is adequate on both sides. If not, use unknown unless absence is established under adequate coverage.
+3. Check for unresolved contradictory observations. If present, use conflicting.
+4. Establish whether the dimension is required/in-scope and whether a counterpart should exist.
+5. If a required counterpart is absent despite adequate coverage, use missing; if one side has a genuinely extra in-scope behaviour, use additional.
+6. Only then compare values and choose match or mismatch.
+
+## Missing versus additional
+
+Missing means an expected in-scope item is absent on a side. Additional means an observed in-scope item exists on one side without a counterpart. The report's `missingSide` field identifies reference, implementation, or both for `missing`; the rationale identifies the side for `additional`. A record outside declared scope is neither.
+
+## No implicit pass
+
+Unknown, conflicting, and not-comparable are not matches. Empty result sets do not imply agreement. A report with unresolved in-scope dimensions cannot conclude agreement-within-observed-scope.
+
+</file>
+
+<file path="comparison/COVERAGE-AND-LIMITATIONS.md">
+# Coverage and Limitations
+
+**Maturity:** Draft — Software Rules specification 0.3.0
+
+## 1. Coverage denominator
+
+Coverage is meaningful only relative to declared scope. Each capture must identify the scenarios, facets, subjects, and observable dimensions it intended to examine. Reports summarize both sides independently and identify their shared comparable subset.
+
+Do not calculate a percentage without a defensible denominator. If the declared units are unknown or not enumerable, report counts/statuses and explain why no percentage is available.
+
+## 2. Replication-scope completeness
+
+For replication-oriented work, each capture MUST declare its replication scope and carry an explicit property inventory. Every required property is identified by facet, subject, and dimension, with a capture state and evidence/observation references where available.
+
+Completeness MUST be reported separately from observed agreement. A comparison may find that every captured property matches while both captures remain incomplete. Such a result MUST NOT be described as faithful replication, complete equivalence, or proof that the rendered screens/systems are the same.
+
+A required property marked partial, not observed, unknown, unavailable, conflicting, or source-inferred prevents a complete status. A source-derived inference does not satisfy a runtime capture requirement. Optional exclusions require a reason and remain visibly outside the declared replication obligation.
+
+A completeness percentage alone is insufficient: one missing critical property can invalidate reproduction even when many low-impact properties are captured. Completeness must be traceable to individual inventory entries and their evidence.
+
+## 3. Required coverage distinctions
+
+Keep separate:
+- declared units;
+- observed units;
+- not observed;
+- unknown;
+- unavailable (tool/platform/retention limitation);
+- not applicable;
+- partial;
+- conflicting;
+- shared comparable units;
+- incomparable units.
+
+A unit is not covered merely because a capture file contains a record for the same facet. The relevant dimension and conditions must have been examined.
+
+## 4. Bounded conclusions
+
+- **Agreement within observed scope** is permitted only when every in-scope comparable dimension is matched and no in-scope missing, additional, unknown, conflicting, or not-comparable result remains unresolved.
+- **Differences found** applies when at least one supported mismatch, missing, or additional result exists.
+- **Inconclusive** applies when evidence gaps or unresolved results prevent either conclusion.
+- **Not comparable** applies when no defensible common scope can be established.
+
+A conclusion must identify capture IDs, schema versions, profile, scope, and limitations. It MUST NOT claim that the systems are equivalent in general, universally equivalent, or identical for untested inputs.
+
+## 5. Repeated executions
+
+Report execution counts and variability. Averages or representative samples MUST NOT conceal outliers or inconsistent outcomes. If sampling is insufficient to characterize nondeterministic behaviour, say so.
+
+## 6. Coverage is not quality
+
+High coverage does not prove evidence quality, correct scenario design, or semantic completeness. Low coverage does not prove a mismatch. Coverage and comparison results are separate report dimensions.
+
+## 7. Threats to validity
+
+Common threats include different builds/configurations, environmental drift, different initial states, hidden external dependencies, clocks, locale, actor permissions, data fixtures, unstable IDs, sampling bias, flaky execution, instrumentation effects, lossy normalization, and incomplete evidence retention. Record threats that could materially alter the result.
+
+
+## Replication inventory status accounting
+
+Coverage reports should preserve the distinct inventory states rather than collapsing them into a single observed/not-observed count. In addition to captured/observed units, report partial, not observed, unknown, unavailable, conflicting, source-inferred, not-applicable, and excluded units where present. These counts summarize the inventory; they do not prove that the inventory itself is exhaustive or that its evidence is semantically adequate. A partial unit remains unresolved for replication completeness even when it contains useful observations.
+
+</file>
+
+<file path="examples/CAPTURE-AGENT-GUIDE.md">
+# Capture-agent guidance
+
+**Status:** Draft — Phase 6
+
+A capture agent records observations; it must not convert guesses, source declarations, or missing evidence into runtime facts.
+
+## Procedure
+
+1. **Declare the boundary.** Identify the target, build/revision where known, included and excluded components, platform, OS, runtime, browser/device, viewport, locale, configuration, and actor state. Mark unavailable context explicitly.
+2. **Define scenarios before execution.** Give each scenario a stable capture-local ID, purpose, facets, subject, preconditions, initial state, trigger, ordered actions, expected outcomes and stopping criteria. Do not write expected outcomes as observed results.
+3. **Execute against the running target.** Record actual start/end times, target, scenario, actual inputs/context, actions, deviations, status, collector and tool versions.
+4. **Collect observations per facet.** Each observation records target, execution or runtime interval, facet, subject, time/order, method class and procedure, conditions, trigger, typed payload, evidence references, status and limitations.
+5. **Retain evidence.** Prefer structured platform output plus screenshots/video where useful. Record capture tool/version, source, timestamp, media type, digest, retention and redactions. A screenshot alone does not establish hierarchy, computed values or accessibility semantics.
+6. **Keep evidence classes separate.** Runtime observations require runtime evidence. Source-derived rules use source-artifact evidence and an explicit unverified verification state unless independently confirmed at runtime. Declared contracts remain separate records.
+7. **Record coverage honestly.** Include dimensions attempted but not observed, unavailable, partial or not applicable. Do not silently omit failed inspection attempts.
+8. **Validate.** Run JSON Schema validation, then cross-record integrity validation. Resolve broken references and schema errors without inventing data.
+9. **Compare only after capture.** Align scenarios/conditions and records using evidence. Preserve raw observations; apply named, versioned normalization; classify unknown or ambiguous results conservatively.
+10. **Conclude within scope.** Report exactly which scenarios, conditions, facets and dimensions were covered. Never claim universal equivalence from finite captures.
+
+## Replication-completeness requirement
+
+Before execution, define the declared replication scope and enumerate every property/rule required to reproduce it. Use the facet specifications as inventories, but do not assume their examples are exhaustive. Include all relevant structures, rendered values, content, states, transitions, conditions, actions, data, constraints, and system dependencies.
+
+Give each required property a stable inventory ID. After capture, assign exactly one explicit state: captured, partial, not observed, unknown, unavailable, conflicting, source-inferred, not applicable, or excluded. Captured/partial entries must link to runtime observations and retained evidence. Explain unresolved entries and exclusions.
+
+A capture is complete only when every required property is established with adequate runtime evidence or explicitly justified as not applicable. Any required partial, not-observed, unknown, unavailable, conflicting, or source-inferred property prevents a complete result. A source-derived inference never substitutes for runtime evidence. Report completeness separately from agreement among captured properties.
+
+## Minimum capture review
+
+- Can every observation be traced to a target, scenario execution, method and evidence item?
+- Are actual conditions materially equivalent between reference and implementation?
+- Are raw values preserved alongside any normalized values?
+- Are hidden/unavailable/not-observed states distinguished?
+- Are source-derived rules clearly separate from runtime observations?
+- Are screenshot and structured evidence linked to the same execution and time window?
+- Are exclusions and limitations explicit?
+- Does the inventory cover every property required by the declared replication scope?
+- Does every captured property link to runtime observations and evidence?
+- Are completeness and observed agreement reported separately?
+
+This guide is procedural. It does not certify collector trustworthiness or evidence authenticity.
+
+## Executed Phase 6 example
+
+The Task Board conformance target in `examples/task-board/` demonstrates the initial capture workflow and explicit completeness-gap reporting:
+
+- Capture the reference and independent baseline with the same 1280×800 viewport and scenario inputs.
+- Retain interface geometry, behavior outputs, and instrumented adapter request/response events as runtime evidence.
+- Keep the source-derived DELETE-call inference in the separate `sourceRules` collection with `verificationState: "unverified"`.
+- Run the deliberately mutated build separately and compare its actual singular-count output against the reference.
+- Validate every capture fixture with the capture schema and cross-record integrity validator; validate both comparison reports with the comparison schema.
+- Keep the Task Board baseline captures marked incomplete until the missing required interface and behaviour properties are captured. Their observed matches do not establish faithful replication.
+
+The adapter is deliberately in-memory. Mark its boundary and do not generalize these API observations to a production server or durable persistence.
+
+</file>
+
+<file path="schemas/v1/README.md">
+# Schema v1 (Draft)
+
+**Maturity:** Draft, not a stable release  
+**JSON Schema dialect:** Draft 2020-12  
+**Schema draft version:** 0.2.0 (reserved compatibility directory: v1); compatibility is not guaranteed before a stable release.
+**Overall specification release:** 0.3.0 Draft. The schema and specification versions are independent.
+
+## Files
+
+- `capture.schema.json` — capture manifest and record collections.
+- `records.schema.json` — common target, coverage, scenario, execution, observation, rule, contract, and evidence definitions.
+- `facet-payloads.schema.json` — union of the facet payloads.
+- `facets/*.schema.json` — 15 typed facet payloads.
+- `comparison-report.schema.json` — comparison report structure, alignments, normalization profile, result classifications, coverage, and bounded conclusion.
+
+All schemas use stable URN identifiers under `urn:software-rules:schema:v1:`. The `v1` path/namespace identifies the intended major compatibility family; the current draft version is `0.2.0`, not a stable 1.0.0 release. The corresponding overall specification snapshot is `0.3.0` Draft. These URNs are identifiers, not network retrieval endpoints.
+
+## Normative distinctions
+
+- Runtime observations require a runtime method, an execution or runtime interval, and at least one evidence reference.
+- Runtime rules link to runtime observations.
+- Source-derived rules use a separate record and source evidence references, plus explicit verification state.
+- Declared contracts remain separate from both.
+- Expected outcomes are stored on scenario definitions; actual facts are observations; evaluation is not embedded into either.
+- Field-state objects distinguish observed, not observed, unknown, unavailable, not applicable, redacted, conflicting, and partial.
+- Every capture requires `replicationScope`, including a declared property inventory and an explicit completeness assessment. Captured/partial items link to runtime observations and evidence.
+- Replication completeness is separate from schema validity, record integrity, and agreement among compared observations. A structurally valid capture may still be explicitly incomplete.
+- Omission is not equivalent to null, false, zero, or an empty collection.
+- Unknown facet-specific fields belong under `extensions`; core records reject unrecognized sibling properties.
+
+## Comparison boundary
+
+The report schema validates local structure and classification constraints. It does not verify that referenced captures, observations, alignments, normalization operations, or evidence IDs exist or are semantically compatible. It does not calculate results. Cross-record integrity and comparison correctness require conformance procedures beyond JSON Schema.
+
+See `comparison/` for the normative comparison model and limitations.
+
+</file>
+
+<file path="schemas/v1/capture.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:capture",
+  "title": "Software Rules capture",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "0.2.0"
+    },
+    "captureId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "$ref": "urn:software-rules:schema:v1:records#/$defs/target"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facetIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "scenarioIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "description",
+        "facetIds"
+      ],
+      "additionalProperties": false
+    },
+    "collector": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string"
+        },
+        "methodDescription": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:software-rules:schema:v1:records#/$defs/scenario"
+      },
+      "minItems": 0
+    },
+    "executions": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:software-rules:schema:v1:records#/$defs/execution"
+      },
+      "minItems": 0
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:software-rules:schema:v1:records#/$defs/observation"
+      },
+      "minItems": 0
+    },
+    "runtimeRules": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:software-rules:schema:v1:records#/$defs/runtimeRule"
+      },
+      "minItems": 0
+    },
+    "sourceRules": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:software-rules:schema:v1:records#/$defs/sourceRule"
+      },
+      "minItems": 0
+    },
+    "declaredContracts": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:software-rules:schema:v1:records#/$defs/declaredContract"
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:software-rules:schema:v1:records#/$defs/evidence"
+      },
+      "minItems": 0
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:software-rules:schema:v1:records#/$defs/coverageItem"
+      },
+      "minItems": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "replicationScope": {
+      "type": "object",
+      "properties": {
+        "scopeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "propertyInventory": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "propertyId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+              },
+              "facet": {
+                "type": "string",
+                "minLength": 1
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dimension": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requirement": {
+                "enum": [
+                  "required",
+                  "optional"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "captured",
+                  "partial",
+                  "not-observed",
+                  "unknown",
+                  "unavailable",
+                  "conflicting",
+                  "source-inferred",
+                  "not-applicable",
+                  "excluded"
+                ]
+              },
+              "observationRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+                },
+                "uniqueItems": true
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+                },
+                "uniqueItems": true
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              },
+              "exclusionReason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "propertyId",
+              "facet",
+              "subject",
+              "dimension",
+              "requirement",
+              "status"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "captured",
+                        "partial"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "observationRefs": {
+                      "minItems": 1
+                    },
+                    "evidenceRefs": {
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "observationRefs",
+                    "evidenceRefs"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "excluded"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "requirement": {
+                      "const": "optional"
+                    }
+                  },
+                  "required": [
+                    "exclusionReason"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "not-observed",
+                        "unknown",
+                        "unavailable",
+                        "conflicting",
+                        "source-inferred",
+                        "not-applicable"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "rationale"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "completeness": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "complete",
+                "incomplete",
+                "undetermined"
+              ]
+            },
+            "assessedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "assessmentMethod": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "assessedAt",
+            "assessmentMethod",
+            "rationale"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "scopeId",
+        "description",
+        "facets",
+        "propertyInventory",
+        "completeness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "captureId",
+    "createdAt",
+    "purpose",
+    "target",
+    "scope",
+    "collector",
+    "coverage",
+    "replicationScope"
+  ],
+  "additionalProperties": false
+}
+
+</file>
+
+<file path="schemas/v1/records.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:records",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "targetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "systemName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "systemVersion": {
+          "type": "string"
+        },
+        "build": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "string"
+            },
+            "artifactDigest": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "boundary": {
+          "type": "object",
+          "properties": {
+            "included": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "excluded": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "description"
+          ],
+          "additionalProperties": false
+        },
+        "environment": {
+          "type": "object",
+          "properties": {
+            "platform": {
+              "type": "string",
+              "minLength": 1
+            },
+            "os": {
+              "type": "string",
+              "minLength": 1
+            },
+            "runtime": {
+              "type": "string",
+              "minLength": 1
+            },
+            "device": {
+              "type": "string",
+              "minLength": 1
+            },
+            "browser": {
+              "type": "string",
+              "minLength": 1
+            },
+            "region": {
+              "type": "string",
+              "minLength": 1
+            },
+            "configuration": {
+              "$ref": "#/$defs/fieldState"
+            }
+          },
+          "additionalProperties": false
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "targetId",
+        "systemName",
+        "boundary"
+      ],
+      "additionalProperties": false
+    },
+    "fieldState": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "observed",
+            "not-observed",
+            "unknown",
+            "unavailable",
+            "not-applicable",
+            "redacted",
+            "conflicting",
+            "partial"
+          ]
+        },
+        "value": {},
+        "reason": {
+          "type": "string"
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "coverageItem": {
+      "type": "object",
+      "properties": {
+        "facet": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "dimension": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "attempted",
+            "observed",
+            "partial",
+            "unavailable",
+            "not-observed",
+            "not-applicable"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "scenarioIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0
+        },
+        "executionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "facet",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "expectedOutcome": {
+      "type": "object",
+      "properties": {
+        "outcomeId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "enum": [
+            "requirement",
+            "declared-contract",
+            "test-oracle",
+            "other"
+          ]
+        },
+        "contractId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "outcomeId",
+        "statement",
+        "origin"
+      ],
+      "additionalProperties": false
+    },
+    "scenario": {
+      "type": "object",
+      "properties": {
+        "scenarioId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facetIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "initialState": {
+          "$ref": "#/$defs/fieldState"
+        },
+        "actor": {
+          "$ref": "#/$defs/fieldState"
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sequence": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "input": {},
+              "expectedOutcomeId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+              }
+            },
+            "required": [
+              "sequence",
+              "action"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "inputs": {
+          "type": "object"
+        },
+        "expectedOutcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/expectedOutcome"
+          },
+          "minItems": 0
+        },
+        "observableQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "stoppingCriteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "scenarioId",
+        "title",
+        "facetIds"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "executionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "scenarioId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "failed",
+            "aborted",
+            "partial",
+            "inconclusive"
+          ]
+        },
+        "actualContext": {
+          "type": "object"
+        },
+        "actualInitialState": {
+          "$ref": "#/$defs/fieldState"
+        },
+        "actualInputs": {
+          "type": "object"
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 0
+        },
+        "deviations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "collector": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string"
+            },
+            "agentId": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "correlationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "executionId",
+        "scenarioId",
+        "targetId",
+        "startedAt",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "observationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "executionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "runtimeInterval": {
+          "type": "object",
+          "properties": {
+            "startedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "endedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "startedAt"
+          ],
+          "additionalProperties": false
+        },
+        "facet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "method": {
+          "type": "object",
+          "properties": {
+            "class": {
+              "enum": [
+                "external",
+                "platform-inspection",
+                "instrumentation"
+              ]
+            },
+            "procedure": {
+              "type": "string",
+              "minLength": 1
+            },
+            "tool": {
+              "type": "string"
+            },
+            "toolVersion": {
+              "type": "string"
+            },
+            "interface": {
+              "type": "string"
+            },
+            "sampling": {
+              "type": "string"
+            },
+            "observerEffects": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "class",
+            "procedure"
+          ],
+          "additionalProperties": false
+        },
+        "conditions": {
+          "type": "object"
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload": {
+          "$ref": "urn:software-rules:schema:v1:facet-payloads"
+        },
+        "rawValue": {},
+        "normalizedValue": {},
+        "normalization": {
+          "type": "object",
+          "properties": {
+            "procedure": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string"
+            },
+            "sourceUnit": {
+              "type": "string"
+            },
+            "targetUnit": {
+              "type": "string"
+            },
+            "precision": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 1
+        },
+        "status": {
+          "enum": [
+            "observed",
+            "partial",
+            "conflicting"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "redactions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "observationId",
+        "targetId",
+        "facet",
+        "subject",
+        "method",
+        "payload",
+        "evidenceRefs",
+        "status"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "executionId"
+          ]
+        },
+        {
+          "required": [
+            "runtimeInterval"
+          ]
+        }
+      ]
+    },
+    "runtimeRule": {
+      "type": "object",
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "facet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "applicability": {
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "supported",
+            "qualified",
+            "contradicted",
+            "unresolved",
+            "retired"
+          ]
+        },
+        "supportingObservationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0
+        },
+        "qualifyingObservationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0
+        },
+        "contradictingObservationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0
+        },
+        "coverageRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0
+        },
+        "revisionOf": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "ruleId",
+        "facet",
+        "subject",
+        "proposition",
+        "status",
+        "supportingObservationIds"
+      ],
+      "additionalProperties": false
+    },
+    "sourceRule": {
+      "type": "object",
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "facet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reasoning": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceEvidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "reachability": {
+          "enum": [
+            "established",
+            "not-established",
+            "unknown"
+          ]
+        },
+        "buildInclusion": {
+          "enum": [
+            "established",
+            "not-established",
+            "unknown"
+          ]
+        },
+        "deployment": {
+          "enum": [
+            "established",
+            "not-established",
+            "unknown"
+          ]
+        },
+        "execution": {
+          "enum": [
+            "established",
+            "not-established",
+            "unknown"
+          ]
+        },
+        "verificationState": {
+          "enum": [
+            "unverified",
+            "runtime-supported",
+            "runtime-contradicted",
+            "superseded"
+          ]
+        },
+        "linkedRuntimeRuleIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "ruleId",
+        "facet",
+        "subject",
+        "proposition",
+        "reasoning",
+        "sourceEvidenceRefs",
+        "verificationState"
+      ],
+      "additionalProperties": false
+    },
+    "declaredContract": {
+      "type": "object",
+      "properties": {
+        "contractId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "contractType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuer": {
+          "type": "string"
+        },
+        "artifact": {
+          "type": "object",
+          "properties": {
+            "uri": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "string"
+            },
+            "digest": {
+              "type": "string"
+            },
+            "mediaType": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "statementId": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "location": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "statementId",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "minItems": 0
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "contractId",
+        "contractType",
+        "artifact",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "evidenceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+        },
+        "evidenceClass": {
+          "enum": [
+            "runtime",
+            "source-artifact",
+            "declared-contract",
+            "supporting-context"
+          ]
+        },
+        "evidenceType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "object",
+          "properties": {
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "executionId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "collector": {
+              "type": "string"
+            },
+            "sourceUri": {
+              "type": "string"
+            },
+            "sourceRevision": {
+              "type": "string"
+            },
+            "location": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "capturedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "embedded": {},
+        "locator": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]+$"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "redaction": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "none",
+                "partial",
+                "full"
+              ]
+            },
+            "description": {
+              "type": "string"
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "retention": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "retained",
+                "external",
+                "unavailable",
+                "expired"
+              ]
+            },
+            "access": {
+              "type": "string"
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "extensions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "evidenceId",
+        "evidenceClass",
+        "evidenceType",
+        "capturedAt",
+        "retention"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+
+</file>
+
+<file path="schemas/v1/facet-payloads.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:facet-payloads",
+  "oneOf": [
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/interface"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/behavior"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/business-rules"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/data"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/persistence"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/api"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/messaging"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/identity-authentication"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/authorization-permissions"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/security-controls"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/background-processing"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/errors-recovery"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/integrations"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/configuration"
+    },
+    {
+      "$ref": "urn:software-rules:schema:v1:facets/performance-resource-behaviour"
+    }
+  ]
+}
+
+</file>
+
+<file path="schemas/v1/comparison-report.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:comparison-report",
+  "title": "Software Rules comparison report",
+  "description": "A bounded comparison of two identified captures. Results are evidence-scoped and do not assert universal system equivalence.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "0.2.0"
+    },
+    "reportId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "referenceCapture": {
+      "$ref": "#/$defs/captureRef"
+    },
+    "implementationCapture": {
+      "$ref": "#/$defs/captureRef"
+    },
+    "comparisonScope": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "facets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scenarioIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "excludedDimensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "description",
+        "facets"
+      ],
+      "additionalProperties": false
+    },
+    "normalizationProfile": {
+      "$ref": "#/$defs/normalizationProfile"
+    },
+    "alignments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/alignment"
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      }
+    },
+    "coverage": {
+      "$ref": "#/$defs/coverage"
+    },
+    "conclusion": {
+      "$ref": "#/$defs/conclusion"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "replicationCompleteness": {
+      "type": "object",
+      "properties": {
+        "referenceStatus": {
+          "enum": [
+            "complete",
+            "incomplete",
+            "undetermined"
+          ]
+        },
+        "implementationStatus": {
+          "enum": [
+            "complete",
+            "incomplete",
+            "undetermined"
+          ]
+        },
+        "result": {
+          "enum": [
+            "complete-both",
+            "incomplete-reference",
+            "incomplete-implementation",
+            "incomplete-both",
+            "undetermined"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "referenceStatus",
+        "implementationStatus",
+        "result",
+        "statement"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "reportId",
+    "createdAt",
+    "referenceCapture",
+    "implementationCapture",
+    "comparisonScope",
+    "alignments",
+    "results",
+    "coverage",
+    "conclusion",
+    "replicationCompleteness"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "captureRef": {
+      "type": "object",
+      "properties": {
+        "captureId": {
+          "$ref": "#/$defs/id"
+        },
+        "schemaVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifactRef": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "captureId",
+        "schemaVersion"
+      ],
+      "additionalProperties": false
+    },
+    "normalizationProfile": {
+      "type": "object",
+      "properties": {
+        "profileId": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operationId": {
+                "$ref": "#/$defs/id"
+              },
+              "facet": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dimension": {
+                "type": "string",
+                "minLength": 1
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "methodVersion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputRepresentation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outputRepresentation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "preservesRaw": {
+                "const": true
+              },
+              "parameters": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "operationId",
+              "facet",
+              "dimension",
+              "method",
+              "methodVersion",
+              "inputRepresentation",
+              "outputRepresentation",
+              "preservesRaw"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "profileId",
+        "version",
+        "operations"
+      ],
+      "additionalProperties": false
+    },
+    "alignment": {
+      "type": "object",
+      "properties": {
+        "alignmentId": {
+          "$ref": "#/$defs/id"
+        },
+        "facet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenceRecordIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "implementationRecordIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "paired",
+            "reference-only",
+            "implementation-only",
+            "ambiguous",
+            "not-aligned"
+          ]
+        },
+        "identityBasis": {
+          "enum": [
+            "stable-identifier",
+            "scenario-subject-facet-condition",
+            "explicit-mapping",
+            "semantic-review",
+            "none"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "alignmentId",
+        "facet",
+        "referenceRecordIds",
+        "implementationRecordIds",
+        "status",
+        "identityBasis",
+        "rationale"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "paired"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "referenceRecordIds": {
+                "minItems": 1
+              },
+              "implementationRecordIds": {
+                "minItems": 1
+              },
+              "identityBasis": {
+                "not": {
+                  "const": "none"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "reference-only"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "referenceRecordIds": {
+                "minItems": 1
+              },
+              "implementationRecordIds": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "implementation-only"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "referenceRecordIds": {
+                "maxItems": 0
+              },
+              "implementationRecordIds": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "tolerance": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "absolute": {
+          "type": "number",
+          "minimum": 0
+        },
+        "relative": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "metric",
+        "rationale"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "resultId": {
+          "$ref": "#/$defs/id"
+        },
+        "alignmentId": {
+          "$ref": "#/$defs/id"
+        },
+        "facet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dimension": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classification": {
+          "enum": [
+            "match",
+            "mismatch",
+            "missing",
+            "additional",
+            "unknown",
+            "conflicting",
+            "not-comparable"
+          ]
+        },
+        "missingSide": {
+          "enum": [
+            "reference",
+            "implementation",
+            "both"
+          ]
+        },
+        "comparisonBasis": {
+          "enum": [
+            "exact",
+            "normalized",
+            "semantic",
+            "tolerance",
+            "none"
+          ]
+        },
+        "referenceObservationIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "implementationObservationIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "referenceValue": {
+          "description": "Optional comparison projection; raw observation remains in its capture."
+        },
+        "implementationValue": {
+          "description": "Optional comparison projection; raw observation remains in its capture."
+        },
+        "normalizationOperationIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "tolerance": {
+          "$ref": "#/$defs/tolerance"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "required": [
+        "resultId",
+        "alignmentId",
+        "facet",
+        "dimension",
+        "classification",
+        "comparisonBasis",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "classification": {
+                "const": "missing"
+              }
+            },
+            "required": [
+              "classification"
+            ]
+          },
+          "then": {
+            "required": [
+              "missingSide"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "classification": {
+                "const": "match"
+              }
+            },
+            "required": [
+              "classification"
+            ]
+          },
+          "then": {
+            "properties": {
+              "comparisonBasis": {
+                "enum": [
+                  "exact",
+                  "normalized",
+                  "semantic",
+                  "tolerance"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "classification": {
+                "enum": [
+                  "unknown",
+                  "conflicting",
+                  "not-comparable"
+                ]
+              }
+            },
+            "required": [
+              "classification"
+            ]
+          },
+          "then": {
+            "properties": {
+              "comparisonBasis": {
+                "const": "none"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "comparisonBasis": {
+                "const": "tolerance"
+              }
+            },
+            "required": [
+              "comparisonBasis"
+            ]
+          },
+          "then": {
+            "required": [
+              "tolerance"
+            ]
+          }
+        }
+      ]
+    },
+    "coverageSide": {
+      "type": "object",
+      "properties": {
+        "declaredUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observedUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notObservedUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknownUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unavailableUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notApplicableUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partialUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conflictingUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceInferredUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excludedUnits": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "declaredUnits",
+        "observedUnits"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/coverageSide"
+        },
+        "implementation": {
+          "$ref": "#/$defs/coverageSide"
+        },
+        "sharedComparableUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "incomparableUnits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "reference",
+        "implementation",
+        "sharedComparableUnits",
+        "incomparableUnits"
+      ],
+      "additionalProperties": false
+    },
+    "conclusion": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "agreement-within-observed-scope",
+            "differences-found",
+            "inconclusive",
+            "not-comparable"
+          ]
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scopeBounded": {
+          "const": true
+        },
+        "universalEquivalenceClaimed": {
+          "const": false
+        }
+      },
+      "required": [
+        "status",
+        "statement",
+        "scopeBounded",
+        "universalEquivalenceClaimed"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
+</file>
+
+<file path="schemas/v1/facets/interface.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:facets/interface",
+  "title": "interface facet payload",
+  "type": "object",
+  "properties": {
+    "facet": {
+      "const": "interface"
+    },
+    "kind": {
+      "const": "snapshot"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "platformContext": {
+      "type": "object"
+    },
+    "viewport": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "unit": {
+          "const": "css-px"
+        },
+        "deviceScaleFactor": {
+          "type": "number"
+        },
+        "orientation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "roots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parentId": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "nodeType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attributes": {
+            "type": "object"
+          },
+          "state": {
+            "type": "object"
+          },
+          "content": {},
+          "resolvedProperties": {
+            "type": "object"
+          },
+          "geometry": {
+            "type": "object"
+          },
+          "positioning": {
+            "type": "object"
+          },
+          "visibility": {
+            "type": "object"
+          },
+          "layering": {
+            "type": "object"
+          },
+          "assetRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "nodeId",
+          "nodeType"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "accessibilityTree": {},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0
+    },
+    "uiState": {
+      "type": "object"
+    },
+    "renderingEvidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "completeness": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "facet",
+    "kind",
+    "subject"
+  ],
+  "additionalProperties": false
+}
+
+</file>
+
+<file path="schemas/v1/facets/behavior.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:facets/behavior",
+  "title": "behavior facet payload",
+  "type": "object",
+  "properties": {
+    "facet": {
+      "const": "behavior"
+    },
+    "kind": {
+      "const": "triggered-operation"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "actor": {
+      "$ref": "urn:software-rules:schema:v1:records#/$defs/fieldState"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sequence": {
+            "type": "integer"
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input": {}
+        },
+        "required": [
+          "sequence",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "stateTransitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {},
+          "to": {},
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0
+    },
+    "emittedEvents": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0
+    },
+    "sideEffects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "timing": {
+      "type": "object"
+    },
+    "termination": {
+      "type": "string"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "facet",
+    "kind",
+    "subject"
+  ],
+  "additionalProperties": false
+}
+
+</file>
+
+<file path="schemas/v1/facets/business-rules.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:facets/business-rules",
+  "title": "business-rules facet payload",
+  "type": "object",
+  "properties": {
+    "facet": {
+      "const": "business-rules"
+    },
+    "kind": {
+      "const": "domain-decision"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decisionSubject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "conditions": {
+      "type": "object"
+    },
+    "ruleIdentifier": {
+      "type": "string"
+    },
+    "evaluatedCriteria": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0
+    },
+    "decision": {},
+    "calculation": {
+      "type": "object",
+      "properties": {
+        "operands": {
+          "type": "array",
+          "items": {},
+          "minItems": 0
+        },
+        "result": {},
+        "unit": {
+          "type": "string"
+        },
+        "precision": {
+          "type": "string"
+        },
+        "rounding": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "effectivePeriod": {
+      "type": "object"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "facet",
+    "kind",
+    "subject"
+  ],
+  "additionalProperties": false
+}
+
+</file>
+
+<file path="schemas/v1/facets/data.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:facets/data",
+  "title": "data facet payload",
+  "type": "object",
+  "properties": {
+    "facet": {
+      "const": "data"
+    },
+    "kind": {
+      "const": "data-value"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataSubject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fieldPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observedValue": {},
+    "observedType": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullability": {
+      "enum": [
+        "nullable",
+        "non-null",
+        "unknown",
+        "not-applicable"
+      ]
+    },
+    "format": {
+      "type": "string"
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0
+    },
+    "transformations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0
+    },
+    "validation": {
+      "type": "object"
+    },
+    "serialization": {
+      "type": "object"
+    },
+    "redaction": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "facet",
+    "kind",
+    "subject"
+  ],
+  "additionalProperties": false
+}
+
+</file>
+
+<file path="schemas/v1/facets/persistence.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:facets/persistence",
+  "title": "persistence facet payload",
+  "type": "object",
+  "properties": {
+    "facet": {
+      "const": "persistence"
+    },
+    "kind": {
+      "const": "state-operation"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "store": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "enum": [
+        "read",
+        "create",
+        "write",
+        "update",
+        "delete",
+        "query",
+        "transaction",
+        "other"
+      ]
+    },
+    "selector": {},
+    "beforeState": {},
+    "afterState": {},
+    "transaction": {
+      "type": "object"
+    },
+    "commitResult": {
+      "type": "string"
+    },
+    "consistency": {
+      "type": "object"
+    },
+    "ordering": {
+      "type": "string"
+    },
+    "durabilityInterval": {
+      "type": "object"
+    },
+    "concurrency": {
+      "type": "object"
+    },
+    "retention": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "facet",
+    "kind",
+    "subject"
+  ],
+  "additionalProperties": false
+}
+
+</file>
+
+<file path="schemas/v1/facets/api.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:facets/api",
+  "title": "api facet payload",
+  "type": "object",
+  "properties": {
+    "facet": {
+      "const": "api"
+    },
+    "kind": {
+      "const": "request-response"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol": {
+      "type": "string",
+      "minLength": 1
+    },
+    "endpoint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "query": {
+          "type": "object"
+        },
+        "headers": {
+          "type": "object"
+        },
+        "body": {},
+        "authContext": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "integer"
+        },
+        "headers": {
+          "type": "object"
+        },
+        "body": {},
+        "contentType": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "timing": {
+      "type": "object"
+    },
+    "correlationIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "redirects": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0
+    },
+    "retries": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0
+    },
+    "transportError": {
+      "type": "object"
+    },
+    "sideEffectObservationIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+      },
+      "minItems": 0
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "facet",
+    "kind",
+    "subject"
+  ],
+  "additionalProperties": false
+}
+
+</file>
+
+<file path="schemas/v1/facets/messaging.schema.json">
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-rules:schema:v1:facets/messaging",
+  "title": "messaging facet payload",
+  "type": "object",
+  "properties": {
+    "facet": {
+      "const": "messaging"
+    },
+    "kind": {
+      "const": "message-lifecycle"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "causationId": {
+          "type": "string"
+        },
+        "headers": {
+          "type": "object"
+        },
+        "payload": {}
+      },
+      "additionalProperties": false
+    },
+    "producer": {
+      "type": "string"
+    },
+    "consumer": {
+      "type": "string"
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "acceptedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deliveryAttempts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 0
+    },
+    "ordering": {
+      "type": "object"
+    },
+    "acknowledgement": {
+      "type": "object"
+    },
+    "redelivery": {
+      "type": "object"
+    },
+    "deadLetter": {
+      "type": "object"
+    },
+    "processingOutcome": {
+      "type": "object"
+    },
+    "brokerContext": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "facet",
+    "kind",
+    "subject"
+  ],
+  "additionalProperties": false
+}
+
+</file>

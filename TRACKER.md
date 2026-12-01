@@ -2,8 +2,8 @@
 
 **Project:** Software Rules  
 **Repository:** REMAREMA6/software-rules  
-**Last updated:** 2026-11-27  
-**Current phase:** Phase 7 — Review, release, and maintenance  
+**Last updated:** 2026-12-01  
+**Current phase:** Phase 8 — Software Rules capture-and-replication agent skill  
 **Overall status:** Phase 6 exit approved for the declared 24-case cross-repository validation corpus across all 15 facets and 15 immutable source repositories. No facet is claimed universally complete; all case boundaries, exclusions, future extensions, and limitations are recorded in [PHASE6-EXIT-AUDIT.md](conformance/replication-lab/PHASE6-EXIT-AUDIT.md). Phase 7 review is complete for the versioned 0.3.0 Draft release; schema version 0.2.0 remains Draft. The review audit and maintenance policy define the remaining stable 1.0.0 gates. Accepted cases include: BullMQ retry/backoff, BullMQ messaging, Express routing, TypeORM transactions and file-backed durability, Medusa date validation, JOSE JWT verification, Casbin RBAC authorization, go-redis/redis-py integration, TASKBOARD-UI-001 (plain HTML/CSS to independent React UI replication), EXP-CONFIG-001 (Express routing configuration to independent Python model), PROM-PERF-001 (Prometheus write workload and independent Python model), CASBIN-ADV-AUTHZ-001 (Casbin domain RBAC, ABAC, deny override, and policy mutation), MEDUSA-PRICE-001 (Medusa calculated/original price selection), MEDUSA-ADJUST-001 (Medusa adjustment/tax allocation), MEDUSA-PROMO-001 (Medusa promotion rule eligibility), AXIOS-HTTP-001 (Axios external HTTP integration), SESSION-EXPRESS-001 (express-session identity/session lifecycle), VIPER-CONFIG-001 (Viper configuration precedence), BMQ-RECOVERY-001 (BullMQ stalled-job recovery), TYPEORM-PERSIST-001 (better-sqlite3 transaction atomicity), BMQ-SCHED-001 (delayed-job scheduling/cancellation), and MEDUSA-LINE-ITEM-001 (line-item totals and tax), plus TYPEORM-ISOLATION-001 (PostgreSQL 16 transaction isolation). No facet is claimed universally complete; remaining feature classes are explicit future coverage.
 
 > This file is the persistent progress and handoff record. Update it whenever task status changes. Keep the current task, blockers, and next action explicit so work can resume in a new chat.
@@ -20,10 +20,10 @@
 
 ## Current position
 
-- **Current phase:** Phase 7 — Review, release, and maintenance
-- **Current task:** Phase 7 review is complete; verify PR #39 release-candidate workflows, merge only after required checks pass, then record final main-branch validation.
+- **Current phase:** Phase 8 — Software Rules capture-and-replication agent skill
+- **Current task:** Build the Software Rules capture-and-replication agent skill and consolidated RepoMix bundle on branch `software-rules-agent-skill`, grounded in the existing 15-facet specification and D-015.
 - **Blockers:** No blockers remain for the declared Phase 6 validation corpus. The exit audit explicitly lists future extensions, including discount application/cart totals/checkout, identity-provider credentials/MFA, authorization policy variants, persistence isolation beyond the PostgreSQL 16 scenarios, other database engines, deadlocks, pool exhaustion, distributed transactions and crash/power-loss durability, messaging delivery guarantees, repeat/cron scheduling, graceful shutdown, scheduler failover, integration resilience, and performance scaling. These are not claimed as captured or globally irrelevant. Casbin now covers simple RBAC plus bounded domain RBAC, ABAC owner matching, deny override, and policy mutation; other role hierarchies, policy priorities, resource-role models, and policy-adapter behaviours remain untested. JWT verification and signed-session lifecycle now have bounded independent cases; credential verification, identity-provider login/logout, refresh rotation, MFA, and distributed session lifecycle remain open. External HTTP integration now has a bounded Axios/urllib case covering nine request/response outcomes; TLS, proxies, credentials, retries, cancellation, and provider-specific behaviours remain open. PROM-PERF-001 provides bounded repeatable performance/resource evidence, but scaling, latency distributions, concurrency, saturation, and resource budgets remain untested. TASKBOARD-UI-001 now supplies a bounded independent UI-stack replica, but broader interface properties remain unresolved. Business-rule coverage now includes Medusa date validation, price selection, adjustment/tax allocation, promotion rule operators/context eligibility, and Task Board title/count rules; full cart totals, promotion application/precedence, campaign budgets/usage, quantity tiers, currency normalization, shipping discounts, and checkout combinations remain uncovered. Interface, data, persistence, API, messaging, background-processing, errors, and configuration still have unresolved property inventories; Viper and Express cover only bounded configuration classes.
-- **Next action:** Finish the PR #39 CI gate and verify the merged main commit. After closeout, maintain the 0.3.0 Draft baseline; new property classes require source-backed independent conformance evidence and a versioned review.
+- **Next action:** Complete the legacy Runtime Parity source audit when the original RepoMix is available; review the new skill against all facets and schemas; generate and validate the consolidated RepoMix bundle. Keep specification 0.3.0 Draft and schema 0.2.0 Draft unchanged unless a separately reviewed change is required.
 - **Existing result:** The initial reference/independent Task Board baseline is pixel-identical across seven tested UI states at 1280×800 in Chromium 159.0.8154.6 on Linux; the deliberate mutation produces a 272-pixel visual mismatch. This is bounded evidence, not proof of complete interface capture or whole-system replication.
 
 ## Phase tracking
@@ -476,3 +476,17 @@
 - [ ] Confirm final PR CI and main-branch schema/integrity checks; record final commit and workflow links in the release audit.
 
 Phase 7 is complete for the 0.3.0 Draft release only after the final CI item is checked. Do not describe the draft as stable or the 24-case corpus as universal/facet-wide completeness.
+
+
+## Phase 8 — Software Rules capture-and-replication agent skill
+
+- [x] D-015 accepted: Software Rules is the overall system; Runtime Parity is a narrower capability.
+- [x] Repository baseline inspected: core model, evidence/provenance, replication completeness, all 15 facet definitions, comparison rules, schemas, capture-agent guide and runtime browser harness.
+- [~] New adaptive agent skill drafted at `skills/software-rules/SKILL.md`.
+- [ ] Original Runtime Parity RepoMix obtained and audited line by line. The original uploaded source was not available in the current workspace; current reconstruction uses retained inspection notes and repository evidence, and is not represented as byte-for-byte reproduction.
+- [ ] Skill reviewed against all 15 facets and schema boundaries.
+- [ ] Consolidated RepoMix generated from approved skill and supporting source files.
+- [ ] Bundle integrity and source inventory verified.
+- [ ] New capture/comparison mechanisms (if any) covered by executable tests and evidence before being marked implemented.
+
+**Phase 8 status:** In progress. The current skill is a working draft, not a final claim of full capture capability.

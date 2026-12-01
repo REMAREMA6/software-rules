@@ -7626,7 +7626,7 @@ const manifestPaths = manifestMatch
   : [];
 const embeddedFilesSection = bundle.match(/<files>\s*([\s\S]*?)\s*<\/files>/);
 const bundlePaths = embeddedFilesSection
-  ? [...embeddedFilesSection[1].matchAll(/<file path="([^"]+)">/g)].map((match) => match[1])
+  ? [...embeddedFilesSection[1].matchAll(new RegExp("<file path=" + '"([^"]+)"' + ">", "g"))].map((match) => match[1])
   : [];
 requireCondition(manifestPaths.length > 0, "RepoMix source manifest is empty");
 requireCondition(

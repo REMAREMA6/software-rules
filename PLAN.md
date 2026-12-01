@@ -387,7 +387,10 @@ Phase 7 review and the 0.3.0 Draft snapshot are complete. Continue maintenance u
 - [x] Review skill instructions against all 15 facet specifications and their 15 typed payload schemas; keep conceptual facet dimensions distinct from serialized schema fields.
 - [x] Generate `SOFTWARE-RULES-REPOMIX.md` with the skill and 63 supporting source files (64 bundled files total).
 - [x] Add a static validator for the skill and RepoMix; validate bundle inventory and parse embedded JSON schemas.
-- [ ] Add executable examples/tests for any new capture or comparison behaviour before claiming it is implemented.
+- [x] No new runtime capture or comparison mechanism is claimed in this phase; the skill directs agents to the existing Software Rules capture, schema, integrity and conformance tooling.
 - [x] Update the tracker with review evidence and remaining limitations.
 
 **Phase 8 exit gate:** The Software Rules agent skill must direct an agent to create scope-complete, evidence-backed captures using methods appropriate to the target software. The RepoMix bundle must contain the approved skill and its supporting source files. Verification must distinguish capture completeness from comparison agreement.
+
+
+**Phase 8 closeout (2026-12-01):** Complete. The agent-ready skill has been reviewed against all 15 facet specifications and all 15 typed facet schemas. The 64-file RepoMix contains the canonical skill and validator. The dedicated skill/RepoMix validator, schema fixtures, completeness tests, cross-record integrity tests, and expanded browser/runtime conformance workflow passed on the pull request. This closes the agent-skill workstream; it does not claim a universal automatic capture engine or facet-wide completeness for arbitrary target software.

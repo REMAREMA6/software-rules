@@ -5,6 +5,7 @@
 - Confirmed Software Rules is the sole active system; removed the Runtime Parity legacy audit and source re-upload as prerequisites.
 
 ### Software Rules agent skill
+- Finalized the agent-ready draft after review against all 15 facets and typed schemas; Phase 8 validation and browser/runtime conformance passed.
 - Added a 15-facet inventory prompt and a static validator for skill/RepoMix synchronization; wired it into schema-validation CI.
 - Updated the RepoMix bundle to 64 embedded source files, including 19 JSON schemas.
 - Accepted D-015: Software Rules is the sole capture, specification, replication and verification system. The former Runtime Parity approach is historical context only.

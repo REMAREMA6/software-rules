@@ -359,14 +359,14 @@ Consumers must pin both specification and schema versions and accept that 0.x co
 - **Status:** Accepted
 
 ### Context
-The earlier Runtime Parity approach was useful for capturing and comparing selected observable runtime output, especially browser-rendered interfaces and driven interaction states. Its name and capture model are narrower than the project's objective: a technology-independent representation sufficient to reproduce a declared scope of software, including relevant interface, behaviour, business rules, data, persistence, APIs, messaging, identity, authorization, security, background work, integrations, configuration, errors, performance and operational characteristics.
+A former Runtime Parity effort preceded the current project direction. The user has explicitly discontinued that approach; it is historical context only and is not part of the active system. The project's objective is: a technology-independent representation sufficient to reproduce a declared scope of software, including relevant interface, behaviour, business rules, data, persistence, APIs, messaging, identity, authorization, security, background work, integrations, configuration, errors, performance and operational characteristics.
 
 The project repository already defines Software Rules as the overall specification, with a common evidence model, 15 observation facets, machine-readable schemas, comparison rules, replication-completeness requirements and conformance examples. The immediate need is to make the agent workflow that discovers and captures software rules as comprehensive and adaptable as that specification.
 
 ### Options considered
 - Keep Runtime Parity as the top-level name and expand its meaning to all software characteristics.
-- Use Software Rules as the overall system and retain Runtime Parity-style interface/runtime comparison as one capability.
-- Replace all existing Runtime Parity mechanisms and artifacts without preserving useful work.
+- Use Software Rules as the sole system and derive all active methods, requirements and artifacts from its own specification.
+- Continue a separate Runtime Parity system or preserve it as an active capability.
 
 ### Decision
 Use **Software Rules** as the name and boundary of the overall capture, specification, replication and verification system. Do not use **Runtime Parity** as a project system, active workstream, dependency or prerequisite. The term may appear only as historical context when explaining the project's evolution. Software Rules defines and owns the capture, specification, replication and verification workflow. Capture methods must be selected according to the target system and evidence needs; no single browser-only model, fixed CSS property list, fixed timing, positional-only matching or first-split termination is universal.

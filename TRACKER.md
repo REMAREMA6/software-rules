@@ -485,8 +485,8 @@ Phase 7 is complete for the 0.3.0 Draft release only after the final CI item is 
 - [x] Repository baseline inspected: core model, evidence/provenance, replication completeness, all 15 facet definitions, comparison rules, schemas, capture-agent guide and runtime browser harness.
 - [x] Draft adaptive agent skill created at `skills/software-rules/SKILL.md`.
 - [~] Initial skill review against all 15 facets, evidence model, completeness rule and comparison semantics completed; deeper review against facet specifications and schema boundaries remains.
-- [x] `SOFTWARE-RULES-REPOMIX.md` generated with 63 embedded source files.
-- [x] Bundle inventory verified: 63 opening/closing source blocks, all 15 facet definitions present, and all 19 embedded JSON schemas parse successfully.
+- [x] `SOFTWARE-RULES-REPOMIX.md` generated with 64 embedded source files.
+- [x] Bundle inventory verified: 64 opening/closing source blocks, all 15 facet definitions present, and all 19 embedded JSON schemas parse successfully.
 - [ ] New capture/comparison mechanisms (if any) covered by executable tests and evidence before being marked implemented.
 
 **Phase 8 status:** In progress. The current skill is a working draft, not a final claim of full capture capability. No Runtime Parity source file or legacy audit is required for this workstream.
@@ -499,4 +499,7 @@ Phase 7 is complete for the 0.3.0 Draft release only after the final CI item is 
 - [x] Clarified that Runtime Parity is historical context only, not an active dependency, deliverable, or prerequisite.
 - [x] Updated D-015, the plan and this tracker to reflect the user's confirmation.
 - [x] Added a facet-by-facet capture inventory prompt to the skill, covering all 15 facets and their core conceptual payload dimensions.
-- [ ] Complete schema-boundary review and executable/documentation validation of the skill and RepoMix.
+- [x] Review all 15 facet definitions and all 15 typed facet schemas; confirmed the skill describes conceptual dimensions without asserting every dimension is a serialized schema field.
+- [x] Added `conformance/validation/validate-skill.mjs` and wired it into the schema-validation GitHub Actions workflow.
+- [x] Updated RepoMix to 64 source files, including the canonical skill and the new validator.
+- [ ] Confirm the new GitHub Actions run passes on the pull request.

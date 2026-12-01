@@ -86,7 +86,7 @@ for (const sourcePath of manifestPaths) {
 }
 
 requireCondition(
-  readEmbeddedFile("skills/software-rules/SKILL.md") === skill.trimEnd(),
+  readEmbeddedFile("skills/software-rules/SKILL.md")?.trimEnd() === skill.trimEnd(),
   "RepoMix skill copy is stale; regenerate the bundle from the current SKILL.md",
 );
 requireCondition(

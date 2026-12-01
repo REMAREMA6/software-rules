@@ -67,7 +67,7 @@ requireCondition(
 );
 
 function readEmbeddedFile(sourcePath) {
-  const opening = `<file path="${sourcePath}">\n`;
+  const opening = "<file path=" + JSON.stringify(sourcePath) + ">\n";
   const start = bundle.indexOf(opening);
   if (start < 0) return null;
   const bodyStart = start + opening.length;

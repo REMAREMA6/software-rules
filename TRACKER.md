@@ -481,7 +481,7 @@ Phase 7 is complete for the 0.3.0 Draft release only after the final CI item is 
 
 ## Phase 8 — Software Rules capture-and-replication agent skill
 
-- [x] D-015 accepted: Software Rules is the overall system; Runtime Parity is a narrower capability.
+- [x] D-015 accepted: Software Rules is the sole system; the former Runtime Parity approach is historical context only.
 - [x] Repository baseline inspected: core model, evidence/provenance, replication completeness, all 15 facet definitions, comparison rules, schemas, capture-agent guide and runtime browser harness.
 - [x] Draft adaptive agent skill created at `skills/software-rules/SKILL.md`.
 - [~] Initial skill review against all 15 facets, evidence model, completeness rule and comparison semantics completed; deeper review against facet specifications and schema boundaries remains.
@@ -498,4 +498,5 @@ Phase 7 is complete for the 0.3.0 Draft release only after the final CI item is 
 - [x] Removed the former Runtime Parity source audit and re-upload requirement from Phase 8.
 - [x] Clarified that Runtime Parity is historical context only, not an active dependency, deliverable, or prerequisite.
 - [x] Updated D-015, the plan and this tracker to reflect the user's confirmation.
-- [ ] Continue reviewing the Software Rules agent skill against the 15 facets, schemas, evidence model, completeness rule and comparison semantics.
+- [x] Added a facet-by-facet capture inventory prompt to the skill, covering all 15 facets and their core conceptual payload dimensions.
+- [ ] Complete schema-boundary review and executable/documentation validation of the skill and RepoMix.

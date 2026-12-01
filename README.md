@@ -101,7 +101,7 @@ The current draft defines 15 observation facets. See the [facet catalogue](facet
 
 ## Agent workflow work
 
-The Software Rules capture-and-replication agent skill is being developed as a flexible operational layer over the specification. It does not replace the normative documents or claim that all possible property classes have been captured. See [D-015](research/DESIGN-DECISIONS.md) for the naming and scope decision.
+The Software Rules capture-and-replication agent skill is being developed as the operational workflow over the specification. Software Rules is the sole active system; no separate legacy capture system is a dependency. It does not replace the normative documents or claim that all possible property classes have been captured. See [D-015](research/DESIGN-DECISIONS.md) for the naming and scope decision.
 
 ## Remaining specification work
 

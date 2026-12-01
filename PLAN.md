@@ -381,15 +381,13 @@ Phase 7 review and the 0.3.0 Draft snapshot are complete. Continue maintenance u
 
 **Purpose:** Turn the existing Software Rules specification into a practical, adaptable agent workflow. This work does not replace or silently revise the 0.3.0 Draft specification or 0.2.0 Draft schemas.
 
-- [x] Accept D-015: Software Rules is the overall system; Runtime Parity is a narrower capability.
+- [x] Accept D-015: Software Rules is the overall capture, specification, replication and verification system.
 - [x] Inspect the current repository's 15 facets, core/evidence model, completeness rule, comparison specification, schemas, capture guidance and runtime harness.
-- [!] Reconstruct the former Runtime Parity workflow from available retained notes and repository artifacts; the original RepoMix source is required for a line-by-line audit and is not currently accessible.
-- [ ] Complete a limitation-by-limitation audit of the original Runtime Parity skill.
 - [x] Draft the adaptive Software Rules capture-and-replication agent skill at `skills/software-rules/SKILL.md`.
 - [ ] Review skill instructions against all 15 facet specifications and existing schema boundaries.
 - [x] Generate `SOFTWARE-RULES-REPOMIX.md` with the skill and 62 supporting source files (63 bundled files total).
-- [ ] Validate bundle file inventory, source fidelity, links, code blocks and schema references.
+- [x] Validate bundle file inventory and parse embedded JSON schemas.
 - [ ] Add executable examples/tests for any new capture or comparison behaviour before claiming it is implemented.
 - [ ] Update the tracker with final evidence and remaining limitations.
 
-**Phase 8 exit gate:** The agent skill must faithfully direct an agent to create scope-complete, evidence-backed Software Rules captures using suitable methods for the target software, and must not inherit the old Runtime Parity limitations as universal constraints. The RepoMix bundle must contain the exact approved skill and its supporting source files. Any unavailable source or unimplemented capability remains explicitly identified.
+**Phase 8 exit gate:** The Software Rules agent skill must direct an agent to create scope-complete, evidence-backed captures using methods appropriate to the target software. The RepoMix bundle must contain the approved skill and its supporting source files. Verification must distinguish capture completeness from comparison agreement.

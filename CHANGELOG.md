@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] - 2026-12-01
+### Software Rules agent skill
+- Accepted D-015: Software Rules is the overall capture, specification, replication and verification system; Runtime Parity is retained as a narrower legacy capability.
+- Added a flexible capture-and-replication agent skill that builds on the existing 15-facet specification, evidence model, schemas, comparison rules and completeness requirement.
+- Added a consolidated RepoMix bundle for agent use. The original uploaded Runtime Parity RepoMix still requires a line-by-line audit when its source is available.
+
+
 All notable changes to the Software Rules specification, schemas, examples, and repository structure are recorded here.
 
 This project follows a Keep a Changelog-inspired structure. Entries describe user- or implementer-relevant changes, not every typo correction.

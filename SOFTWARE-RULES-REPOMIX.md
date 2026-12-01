@@ -7632,7 +7632,7 @@ const bundlePaths = embeddedFilesSection
 requireCondition(manifestPaths.length > 0, "RepoMix source manifest is empty");
 requireCondition(
   manifestPaths.length === bundlePaths.length,
-  `Manifest has ${manifestPaths.length} files but RepoMix contains ${bundlePaths.length} file blocks`,
+  `Manifest has ${manifestPaths.length} files but RepoMix contains ${bundlePaths.length} file blocks; unexpected tags: ${bundlePaths.filter((item) => !manifestPaths.includes(item)).join(", ")}`,
 );
 requireCondition(
   new Set(manifestPaths).size === manifestPaths.length,

@@ -257,7 +257,7 @@ The current draft defines 15 observation facets. See the [facet catalogue](facet
 
 ## Agent workflow work
 
-The Software Rules capture-and-replication agent skill is being developed as the operational workflow over the specification. Software Rules is the sole active system; no separate legacy capture system is a dependency. It does not replace the normative documents or claim that all possible property classes have been captured. See [D-015](research/DESIGN-DECISIONS.md) for the naming and scope decision.
+The repository provides an agent-ready draft of the Software Rules capture-and-replication skill as the operational workflow over the specification. Software Rules is the sole active system; no separate legacy capture system is a dependency. It does not replace the normative documents or claim that all possible property classes have been captured. See [D-015](research/DESIGN-DECISIONS.md) for the naming and scope decision.
 
 ## Remaining specification work
 
@@ -269,13 +269,12 @@ The draft capture schemas, comparison-report schema, structural fixtures, and co
 ## Scope boundary
 
 The specification describes what can be established about a running system and records source-derived information separately when necessary. It does not treat source code, design intent, or an unexecuted declaration as proof of runtime behaviour.
-
 </file>
 
 <file path="skills/software-rules/SKILL.md">
 # Software Rules — Capture and Replication Agent Skill
 
-**Status:** Working draft, 2026-12-01  
+**Status:** Agent-ready draft; validated against Software Rules 0.3.0 Draft and JSON Schema 0.2.0 Draft, 2026-12-01  
 **Repository specification baseline:** Software Rules 0.3.0 Draft; JSON Schema 0.2.0 Draft  
 **Purpose:** Investigate a reference software system, capture the evidence-backed rules required to reproduce a declared scope, and verify an independent implementation across technologies.
 
@@ -574,7 +573,6 @@ Use these maintained files as the normative source of detail:
 - `conformance/validation/`, `conformance/integrity/` and `conformance/runtime/`
 
 This skill guides an agent through those sources. It does not supersede the normative specification or claim that the current draft is universally complete.
-
 </file>
 
 <file path="specification/CORE.md">

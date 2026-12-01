@@ -12,28 +12,21 @@ Do not reduce this mission to matching a screenshot, DOM tree, API response, sou
 
 The reference system defines the behaviour and properties to be reproduced for the declared scope. The independent implementation is the candidate being evaluated. Keep these roles explicit in every capture and report.
 
-## 2. Relationship to the former Runtime Parity approach
+## 2. Software Rules is the only system
 
-Runtime Parity is retained as a useful capability for comparing observable runtime output, especially rendered interfaces and interaction states. It is not the name or boundary of the overall system.
+Software Rules owns the complete capture, specification, replication and verification workflow. Do not invoke, install, reproduce, audit, or depend on a separate Runtime Parity system. Historical references to that former name do not define current requirements.
 
-Preserve useful mechanisms from the former approach where they are appropriate:
-- Inspect the actual running reference and candidate, not just their source files.
-- Record structural, visual, content, accessibility and interaction evidence.
-- Drive equivalent scenarios on both implementations.
-- Preserve raw captures and reproducible comparison reports.
-- Distinguish PASS, FAIL and NOT RUN for individual checks where those statuses are suitable.
+Build the workflow from this repository's own normative specification, 15 facets, evidence and provenance model, replication-completeness rule, schemas, comparison rules and conformance material. Select capture methods from the actual target system and the evidence question. A method is a tool, not the definition of the software or the boundary of the Software Rules model.
+
+The following are useful techniques when applicable, not universal constraints:
+- Inspect running reference and candidate systems as well as source artifacts.
+- Record structural, visual, content, accessibility and interaction evidence for interfaces.
+- Execute equivalent scenarios on reference and candidate.
+- Preserve raw captures, provenance and reproducible comparison reports.
+- Use PASS, FAIL and NOT RUN for executable checks where those outcomes fit.
 - Use production artifacts when the declared target is production behaviour.
 
-Do not carry forward limitations as universal rules. In particular, do not make the whole system depend on:
-- A browser-only capture model or a DOM-root-only boundary.
-- A fixed list of CSS properties as the complete definition of an interface.
-- A fixed delay or exactly two reads as the universal stability protocol.
-- Positional DOM paths as the only possible identity or matching mechanism.
-- Stopping all comparison after the first structural difference.
-- A single fixed action vocabulary or a single browser automation tool.
-- One universal environment or build mode for every kind of investigation.
-
-The old Runtime Parity RepoMix source file was not available in the current file workspace during this reconstruction. The legacy details above are based on the retained inspection notes and the current repository's runtime harness. Do not describe this bundle as a byte-for-byte reproduction of that unavailable source. When the original bundle is supplied again, perform a line-by-line preservation and gap audit.
+Never make Software Rules depend on a browser-only model, DOM-root boundary, fixed CSS property list, fixed delay/read count, positional-only matching, first-difference termination, one action vocabulary, one automation tool, or one universal build mode.
 
 ## 3. Core operating principles
 
@@ -131,6 +124,28 @@ Only perform authorized, non-destructive tests. Capture the relevant principal/s
 Define workload, sample size, warm-up, concurrency, hardware/runtime context and measurement method. Retain distributions and outliers where meaningful; do not let averages hide tail behaviour. Record CPU, memory, I/O, latency, throughput and resource limits only where they are relevant and measurable.
 
 These are candidate observation methods, not a mandatory checklist for every system. The property inventory and evidence must justify what is included.
+
+### 6.9 Facet-by-facet inventory prompts
+
+Use these as prompts to build the scope-specific property inventory. They are not a claim that every item applies to every target. Consult the linked facet specification and schema before deciding how to serialize an observation.
+
+1. **Interface** — capture hierarchy and node relationships; attributes and live control state; rendered content; resolved/computed presentation values with units and inspection method; geometry and coordinate space; positioning, clipping and transforms; stacking/paint order where measurable; visibility and occlusion; accessibility tree and focus semantics; interaction affordances; resolved assets and loading state; screenshots/video linked to structured snapshots; route/screen and visible UI state. Record viewport, device scale/density, orientation, OS/browser/app and version, locale, colour scheme, reduced motion, zoom/text scale, input modality, fonts, user state and capture readiness. A DOM alone is not the facet.
+2. **Behaviour** — capture trigger/stimulus, preconditions, actor/context, ordered actions/events, before/after state references, transitions, outputs, emitted events, side effects, timing/order and termination/result. Keep each execution separately identifiable and link cross-facet effects.
+3. **Business rules** — capture decision subject, input values and provenance, applicable conditions, exposed rule/decision identifiers, evaluated criteria/branch where observable, output, calculation operands/result, units, precision/rounding, effective period and actor/context. Unknown internal criteria stay unknown; probe boundaries and competing explanations.
+4. **Data** — capture data subject/schema identity, field path, observed value and type, missing-versus-null distinction, units/format, relationships/references, execution-evidenced constraints, transformations, validation result, serialization representation, source/target context, redaction and completeness.
+5. **Persistence** — capture store/resource identity, read/write/update/delete operation, key/selector, before/after state, transaction boundary, commit/rollback, consistency/visibility, ordering, durability observation interval, concurrency context, retention/expiry and evidence access method. Distinguish memory from durable state; use independent reads and restart/recovery tests where in scope.
+6. **API** — capture protocol/version, endpoint/operation identity, method and target, request path/query/headers/body, authentication context (redacted), response status/headers/body, content types, timing boundaries/units, correlation IDs, retries/redirects, transport errors and linked side effects.
+7. **Messaging** — capture channel/topic/queue, message ID/correlation/causation, envelope/payload, producer/consumer identity, publish/accept time, delivery attempts, ordering/partition, acknowledgement, retry/redelivery, dead-letter outcome, processing result and broker/consumer context.
+8. **Identity and authentication** — capture privacy-safe principal reference, mechanism/protocol, credential type but never secret values, issuer/audience where relevant, session/token lifecycle, challenges, success/failure/step-up, claims actually exposed, expiry/refresh/revocation and redaction.
+9. **Authorization and permissions** — capture principal and authentication-context references, action, resource, environment/context attributes, exposed policy/role/capability evidence, permit/deny/indeterminate decision, enforcement point, response/side effect and decision reason/evidence when available.
+10. **Security controls** — capture threat/test objective, authorized scope, control under test, stimulus class, environment/configuration, detection/block/allow outcome, control response, telemetry/audit evidence, observed exposure/impact and safety constraints. Test only with explicit authorization and safe scope.
+11. **Background processing** — capture job/task identity, trigger/source, schedule/time basis, enqueue/acceptance, worker identity/version, lifecycle states, attempt count, start/end, inputs, outputs, side effects, timeout/cancellation, retry/backoff, terminal result and correlation to initiating operation.
+12. **Errors and recovery** — capture failure trigger/context, failing-operation reference, exposed category/code/message, established origin, propagation boundary, retry/fallback/compensation, recovery state, terminal outcome, timing and impact. Distinguish expected validation rejection from unexpected faults.
+13. **Integrations** — capture external provider/system identity, boundary, direction, operation, protocol reference, linked request/response or message, redacted credential context, timeout/retry/circuit-breaker behaviour, mapping/transformation, dependency outcome and correlation.
+14. **Configuration** — capture effective configuration key/semantic identity, value or redacted marker, type/unit, exposed source/origin, scope/precedence, activation time, mutability/reload behaviour, target/build/environment and linked behavioural effect. Do not treat checked-in defaults as proof of effective runtime configuration.
+15. **Performance and resource behaviour** — capture metric definition, value/unit, statistic/aggregation, measurement boundary, interval, workload/concurrency, sample count, warm/cold state, hardware/runtime/build, resource scope, collection method, sampling overhead and uncertainty. Preserve distributions/outliers when relevant and never hide tail behaviour behind an average.
+
+For each applicable facet, the inventory must link each required property to scenario(s), evidence, capture status and comparison treatment. Use the relevant facet README for the full boundary, scenario, evidence and limitation requirements. If a facet is not applicable or excluded, record the reason; do not silently skip it.
 
 ## 7. Source inspection and declared contracts
 

@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased] - 2026-12-01
+### Direction clarification
+- Confirmed Software Rules is the sole active system; removed the Runtime Parity legacy audit and source re-upload as prerequisites.
+
 ### Software Rules agent skill
 - Accepted D-015: Software Rules is the overall capture, specification, replication and verification system; Runtime Parity is retained as a narrower legacy capability.
 - Added a flexible capture-and-replication agent skill that builds on the existing 15-facet specification, evidence model, schemas, comparison rules and completeness requirement.

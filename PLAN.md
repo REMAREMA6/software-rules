@@ -384,10 +384,10 @@ Phase 7 review and the 0.3.0 Draft snapshot are complete. Continue maintenance u
 - [x] Accept D-015: Software Rules is the sole capture, specification, replication and verification system; the former approach is historical context only.
 - [x] Inspect the current repository's 15 facets, core/evidence model, completeness rule, comparison specification, schemas, capture guidance and runtime harness.
 - [x] Draft the adaptive Software Rules capture-and-replication agent skill at `skills/software-rules/SKILL.md`.
-- [ ] Review skill instructions against all 15 facet specifications and existing schema boundaries.
-- [x] Generate `SOFTWARE-RULES-REPOMIX.md` with the skill and 62 supporting source files (63 bundled files total).
-- [x] Validate bundle file inventory and parse embedded JSON schemas.
+- [x] Review skill instructions against all 15 facet specifications and their 15 typed payload schemas; keep conceptual facet dimensions distinct from serialized schema fields.
+- [x] Generate `SOFTWARE-RULES-REPOMIX.md` with the skill and 63 supporting source files (64 bundled files total).
+- [x] Add a static validator for the skill and RepoMix; validate bundle inventory and parse embedded JSON schemas.
 - [ ] Add executable examples/tests for any new capture or comparison behaviour before claiming it is implemented.
-- [ ] Update the tracker with final evidence and remaining limitations.
+- [x] Update the tracker with review evidence and remaining limitations.
 
 **Phase 8 exit gate:** The Software Rules agent skill must direct an agent to create scope-complete, evidence-backed captures using methods appropriate to the target software. The RepoMix bundle must contain the approved skill and its supporting source files. Verification must distinguish capture completeness from comparison agreement.

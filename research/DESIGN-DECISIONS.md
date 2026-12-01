@@ -351,3 +351,34 @@ The specification and conformance process are sufficiently developed to provide 
 
 ### Consequences
 Consumers must pin both specification and schema versions and accept that 0.x compatibility is not guaranteed. The current capture schema records schema version 0.2.0 but does not yet include a separate specificationVersion field; that is an explicit pre-1.0 task. A versioned repository snapshot is published under releases/0.3.0-draft/; a Git tag or GitHub Release object is a separate maintainer publication action. See MAINTENANCE.md, specification/VERSIONING.md, and PHASE7-RELEASE-AUDIT.md.
+
+
+## D-015 — Use Software Rules as the overall capture and replication system
+
+- **Date:** 2026-12-01
+- **Status:** Accepted
+
+### Context
+The earlier Runtime Parity approach was useful for capturing and comparing selected observable runtime output, especially browser-rendered interfaces and driven interaction states. Its name and capture model are narrower than the project's objective: a technology-independent representation sufficient to reproduce a declared scope of software, including relevant interface, behaviour, business rules, data, persistence, APIs, messaging, identity, authorization, security, background work, integrations, configuration, errors, performance and operational characteristics.
+
+The project repository already defines Software Rules as the overall specification, with a common evidence model, 15 observation facets, machine-readable schemas, comparison rules, replication-completeness requirements and conformance examples. The immediate need is to make the agent workflow that discovers and captures software rules as comprehensive and adaptable as that specification.
+
+### Options considered
+- Keep Runtime Parity as the top-level name and expand its meaning to all software characteristics.
+- Use Software Rules as the overall system and retain Runtime Parity-style interface/runtime comparison as one capability.
+- Replace all existing Runtime Parity mechanisms and artifacts without preserving useful work.
+
+### Decision
+Use **Software Rules** as the name and boundary of the overall capture, specification, replication and verification system. Treat **Runtime Parity** as a legacy/narrow capability name for comparing selected observable runtime output, not as the umbrella system. Preserve useful runtime capture and comparison mechanisms where applicable, but do not make browser-only capture, a fixed CSS property list, fixed timing, positional-only matching or first-split termination universal requirements.
+
+The agent workflow must adapt its capture profile to the target software, platform, facets, scope and evidence questions. It must combine appropriate runtime observation, platform inspection, instrumentation and separately labelled source-derived evidence. It must maintain explicit replication inventories and report completeness separately from agreement.
+
+### Rationale
+The name Software Rules directly expresses the actual goal: capture the rules and characteristics that define how the declared software scope works, then use them to reproduce that scope across different technologies. It avoids treating one capture technique as the whole problem and aligns the agent workflow with the existing repository specification.
+
+### Consequences
+- The existing Software Rules specification, 15-facet catalogue, schemas and comparison model remain the governing baseline; this decision does not silently change their versions.
+- A new Software Rules capture-and-replication agent skill and consolidated RepoMix bundle are introduced.
+- The former Runtime Parity workflow is audited for useful mechanisms and limitations. The original uploaded Runtime Parity RepoMix was not accessible in the current workspace during this initial reconstruction; a line-by-line source audit remains pending until that exact source is available.
+- Future changes to facets, schemas, capture states or comparison semantics require evidence, tests and versioned decisions.
+- The repository plan and tracker now include a dedicated agent-skill/RepoMix workstream.

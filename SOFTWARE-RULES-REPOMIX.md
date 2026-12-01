@@ -71,7 +71,6 @@ This file is a merged representation of selected Software Rules source files, ge
     <file>conformance/runtime/README.md</file>
     <file>conformance/runtime/capture.mjs</file>
     <file>conformance/validation/README.md</file>
-    conformance/validation/validate-skill.mjs
     <file>conformance/validation/completeness.mjs</file>
     <file>conformance/validation/validate.mjs</file>
     <file>conformance/integrity/README.md</file>
@@ -148,6 +147,7 @@ conformance/runtime/capture.mjs
 conformance/validation/README.md
 conformance/validation/completeness.mjs
 conformance/validation/validate.mjs
+conformance/validation/validate-skill.mjs
 conformance/integrity/README.md
 conformance/integrity/validate-integrity.mjs
 </directory_structure>

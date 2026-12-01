@@ -5,6 +5,13 @@ The suite uses Ajv 8 with JSON Schema Draft 2020-12 and `ajv-formats`.
 From the repository root:
 
 ```sh
+node conformance/validation/validate-skill.mjs
+```
+
+This checks that the Software Rules agent skill names all 15 facet inventory prompts, the RepoMix manifest matches its embedded source blocks, the bundled skill matches the canonical skill, the bundle contains 19 parseable JSON schemas, and obsolete Runtime Parity dependencies are absent.
+
+
+```sh
 npm install --prefix conformance/validation
 npm run validate --prefix conformance/validation
 npm run test:completeness --prefix conformance/validation

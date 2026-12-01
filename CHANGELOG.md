@@ -5,9 +5,9 @@
 - Confirmed Software Rules is the sole active system; removed the Runtime Parity legacy audit and source re-upload as prerequisites.
 
 ### Software Rules agent skill
-- Accepted D-015: Software Rules is the overall capture, specification, replication and verification system; Runtime Parity is retained as a narrower legacy capability.
+- Accepted D-015: Software Rules is the sole capture, specification, replication and verification system. The former Runtime Parity approach is historical context only.
 - Added a flexible capture-and-replication agent skill that builds on the existing 15-facet specification, evidence model, schemas, comparison rules and completeness requirement.
-- Added a consolidated RepoMix bundle for agent use. The original uploaded Runtime Parity RepoMix still requires a line-by-line audit when its source is available.
+- Added a consolidated RepoMix bundle for agent use.
 
 
 All notable changes to the Software Rules specification, schemas, examples, and repository structure are recorded here.

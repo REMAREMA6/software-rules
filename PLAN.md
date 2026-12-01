@@ -3,8 +3,8 @@
 **Project:** Software Rules  
 **Repository:** REMAREMA6/software-rules  
 **Status:** Phase 6 complete for the declared 24-case cross-repository validation corpus across all 15 facets and 15 immutable source repositories. The exit decision and limitations are recorded in [PHASE6-EXIT-AUDIT.md](conformance/replication-lab/PHASE6-EXIT-AUDIT.md). No facet-wide completeness or universal-equivalence claim is made. The 24 accepted cases include the eight original cases plus TASKBOARD-UI-001, EXP-CONFIG-001, PROM-PERF-001, CASBIN-ADV-AUTHZ-001, MEDUSA-PRICE-001, AXIOS-HTTP-001, SESSION-EXPRESS-001, VIPER-CONFIG-001, TORM-PERSIST-002, BMQ-RECOVERY-001, MEDUSA-ADJUST-001, MEDUSA-PROMO-001, TYPEORM-PERSIST-001, BMQ-SCHED-001, MEDUSA-LINE-ITEM-001, and TYPEORM-ISOLATION-001 (PostgreSQL 16 transaction isolation). Persistence concurrency/isolation is now represented only for the declared PostgreSQL 16 scenarios; other engines, deadlocks, pool exhaustion, distributed transactions, and crash/power-loss durability remain outside scope. Other future property classes remain explicit. The independent UI-stack case is accepted only for its bounded Task Board scope.  
-**Plan version:** 0.3.2  
-**Last updated:** 2026-11-27
+**Plan version:** 0.3.3  
+**Last updated:** 2026-12-01
 
 ## 1. Mission
 
@@ -375,3 +375,21 @@ The tracker is the operational source of truth for progress. The plan is the sou
 ## 7. Immediate next work
 
 Phase 7 review and the 0.3.0 Draft snapshot are complete. Continue maintenance under `MAINTENANCE.md`; new property classes require evidence-backed cases and a new versioned review. Preserve the Phase 6 boundary: the 24 accepted cases validate only their declared scopes. No universal-equivalence or facet-wide completeness claim may be added.
+
+
+## Phase 8 — Software Rules capture-and-replication agent skill
+
+**Purpose:** Turn the existing Software Rules specification into a practical, adaptable agent workflow. This work does not replace or silently revise the 0.3.0 Draft specification or 0.2.0 Draft schemas.
+
+- [x] Accept D-015: Software Rules is the overall system; Runtime Parity is a narrower capability.
+- [x] Inspect the current repository's 15 facets, core/evidence model, completeness rule, comparison specification, schemas, capture guidance and runtime harness.
+- [~] Reconstruct the former Runtime Parity workflow from available retained notes and repository artifacts; obtain the original RepoMix source for a line-by-line audit.
+- [ ] Complete a limitation-by-limitation audit of the original Runtime Parity skill.
+- [~] Draft the adaptive Software Rules capture-and-replication agent skill.
+- [ ] Review skill instructions against all 15 facet specifications and existing schema boundaries.
+- [ ] Generate the consolidated RepoMix bundle from the approved skill and supporting repository files.
+- [ ] Validate bundle file inventory, source fidelity, links, code blocks and schema references.
+- [ ] Add executable examples/tests for any new capture or comparison behaviour before claiming it is implemented.
+- [ ] Update the tracker with final evidence and remaining limitations.
+
+**Phase 8 exit gate:** The agent skill must faithfully direct an agent to create scope-complete, evidence-backed Software Rules captures using suitable methods for the target software, and must not inherit the old Runtime Parity limitations as universal constraints. The RepoMix bundle must contain the exact approved skill and its supporting source files. Any unavailable source or unimplemented capability remains explicitly identified.

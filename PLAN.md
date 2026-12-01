@@ -381,7 +381,7 @@ Phase 7 review and the 0.3.0 Draft snapshot are complete. Continue maintenance u
 
 **Purpose:** Turn the existing Software Rules specification into a practical, adaptable agent workflow. This work does not replace or silently revise the 0.3.0 Draft specification or 0.2.0 Draft schemas.
 
-- [x] Accept D-015: Software Rules is the overall capture, specification, replication and verification system.
+- [x] Accept D-015: Software Rules is the sole capture, specification, replication and verification system; the former approach is historical context only.
 - [x] Inspect the current repository's 15 facets, core/evidence model, completeness rule, comparison specification, schemas, capture guidance and runtime harness.
 - [x] Draft the adaptive Software Rules capture-and-replication agent skill at `skills/software-rules/SKILL.md`.
 - [ ] Review skill instructions against all 15 facet specifications and existing schema boundaries.

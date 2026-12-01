@@ -502,4 +502,4 @@ Phase 7 is complete for the 0.3.0 Draft release only after the final CI item is 
 - [x] Review all 15 facet definitions and all 15 typed facet schemas; confirmed the skill describes conceptual dimensions without asserting every dimension is a serialized schema field.
 - [x] Added `conformance/validation/validate-skill.mjs` and wired it into the schema-validation GitHub Actions workflow.
 - [x] Updated RepoMix to 64 source files, including the canonical skill and the new validator.
-- [ ] Confirm the new GitHub Actions run passes on the pull request.
+- [~] First CI run exposed a validator counting its own regex example as an extra RepoMix block; corrected the parser to count only blocks inside the bundle's files section. Awaiting rerun.

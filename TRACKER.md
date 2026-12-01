@@ -21,8 +21,8 @@
 ## Current position
 
 - **Current phase:** Phase 8 — Software Rules capture-and-replication agent skill
-- **Current task:** Finish the legacy Runtime Parity audit and finalize the new Software Rules skill. The working skill and 63-file RepoMix bundle are committed on `software-rules-agent-skill`; the original legacy RepoMix is required for a complete line-by-line comparison.
-- **Pull request:** [Draft PR #40](https://github.com/REMAREMA6/software-rules/pull/40) is open against `main`; GitHub reports it clean/mergeable. It remains draft pending the original source audit.
+- **Current task:** Continue the Software Rules agent skill review and improve capture/verification coverage against the existing 15 facets and schema boundaries. Runtime Parity is not an active workstream or prerequisite.
+- **Pull request:** [Draft PR #40](https://github.com/REMAREMA6/software-rules/pull/40) is open against `main`; it remains draft pending the Software Rules skill review and its own validation.
 - **Blockers:** No blockers remain for the declared Phase 6 validation corpus. The exit audit explicitly lists future extensions, including discount application/cart totals/checkout, identity-provider credentials/MFA, authorization policy variants, persistence isolation beyond the PostgreSQL 16 scenarios, other database engines, deadlocks, pool exhaustion, distributed transactions and crash/power-loss durability, messaging delivery guarantees, repeat/cron scheduling, graceful shutdown, scheduler failover, integration resilience, and performance scaling. These are not claimed as captured or globally irrelevant. Casbin now covers simple RBAC plus bounded domain RBAC, ABAC owner matching, deny override, and policy mutation; other role hierarchies, policy priorities, resource-role models, and policy-adapter behaviours remain untested. JWT verification and signed-session lifecycle now have bounded independent cases; credential verification, identity-provider login/logout, refresh rotation, MFA, and distributed session lifecycle remain open. External HTTP integration now has a bounded Axios/urllib case covering nine request/response outcomes; TLS, proxies, credentials, retries, cancellation, and provider-specific behaviours remain open. PROM-PERF-001 provides bounded repeatable performance/resource evidence, but scaling, latency distributions, concurrency, saturation, and resource budgets remain untested. TASKBOARD-UI-001 now supplies a bounded independent UI-stack replica, but broader interface properties remain unresolved. Business-rule coverage now includes Medusa date validation, price selection, adjustment/tax allocation, promotion rule operators/context eligibility, and Task Board title/count rules; full cart totals, promotion application/precedence, campaign budgets/usage, quantity tiers, currency normalization, shipping discounts, and checkout combinations remain uncovered. Interface, data, persistence, API, messaging, background-processing, errors, and configuration still have unresolved property inventories; Viper and Express cover only bounded configuration classes.
 - **Next action:** Complete the legacy Runtime Parity source audit when the original RepoMix is available; review the new skill against all facets and schemas; generate and validate the consolidated RepoMix bundle. Keep specification 0.3.0 Draft and schema 0.2.0 Draft unchanged unless a separately reviewed change is required.
 - **Existing result:** The initial reference/independent Task Board baseline is pixel-identical across seven tested UI states at 1280×800 in Chromium 159.0.8154.6 on Linux; the deliberate mutation produces a 272-pixel visual mismatch. This is bounded evidence, not proof of complete interface capture or whole-system replication.
@@ -484,10 +484,18 @@ Phase 7 is complete for the 0.3.0 Draft release only after the final CI item is 
 - [x] D-015 accepted: Software Rules is the overall system; Runtime Parity is a narrower capability.
 - [x] Repository baseline inspected: core model, evidence/provenance, replication completeness, all 15 facet definitions, comparison rules, schemas, capture-agent guide and runtime browser harness.
 - [x] Draft adaptive agent skill created at `skills/software-rules/SKILL.md`.
-- [!] Original Runtime Parity RepoMix obtained and audited line by line. The original uploaded source was not available in the current workspace; current reconstruction uses retained inspection notes and repository evidence, and is not represented as byte-for-byte reproduction.
-- [~] Initial skill review against all 15 facets, evidence model, completeness rule and comparison semantics completed; detailed line-by-line legacy comparison remains blocked.
+- [~] Initial skill review against all 15 facets, evidence model, completeness rule and comparison semantics completed; deeper review against facet specifications and schema boundaries remains.
 - [x] `SOFTWARE-RULES-REPOMIX.md` generated with 63 embedded source files.
 - [x] Bundle inventory verified: 63 opening/closing source blocks, all 15 facet definitions present, and all 19 embedded JSON schemas parse successfully.
 - [ ] New capture/comparison mechanisms (if any) covered by executable tests and evidence before being marked implemented.
 
-**Phase 8 status:** In progress. The current skill is a working draft, not a final claim of full capture capability.
+**Phase 8 status:** In progress. The current skill is a working draft, not a final claim of full capture capability. No Runtime Parity source file or legacy audit is required for this workstream.
+
+
+### 2026-12-01 — Confirm Software Rules-only direction
+
+- [x] Confirmed the project will use **Software Rules** as its sole overall capture, specification, replication and verification system.
+- [x] Removed the former Runtime Parity source audit and re-upload requirement from Phase 8.
+- [x] Clarified that Runtime Parity is historical context only, not an active dependency, deliverable, or prerequisite.
+- [x] Updated D-015, the plan and this tracker to reflect the user's confirmation.
+- [ ] Continue reviewing the Software Rules agent skill against the 15 facets, schemas, evidence model, completeness rule and comparison semantics.
